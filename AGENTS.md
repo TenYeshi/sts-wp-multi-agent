@@ -33,6 +33,9 @@ This workspace is `C:\xampp\htdocs\school\wp-content`, for the local site at
   plugin admin/public screens and `themes/sts-kollegal/`; Tibetan/font/content
   skills support bilingual report cards and theme typography/content; code
   simplification skills apply to focused plugin maintenance.
+- For focused simplification or minimal complete changes, read
+  `.agents/skills/ponytail/SKILL.md`; it supplements and never overrides the
+  local-only, security, accessibility, or verification requirements above.
 - Read the relevant `SKILL.md` before applying a skill. Every skill remains
   subject to this file's local XAMPP boundary; the added/updated entries also
   state the `http://localhost/school`-only rule. Never access

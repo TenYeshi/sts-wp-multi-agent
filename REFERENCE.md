@@ -253,6 +253,7 @@ use only skills relevant to the task.
 | Skill set | Entries | Maps to |
 | --- | --- | --- |
 | Graphify | `.agents/skills/graphify/` | Local schema, architecture, workflow, and concept maps across `wp-content`, the plugin, and the theme. |
+| Ponytail | `ponytail` | `.agents/skills/ponytail/` | Minimal complete changes and concise, evidence-based reviews; subject to local XAMPP and WordPress safeguards. |
 | UI/UX & design | `ui-ux-pro-max`, `impeccable`, `garden-web-design`, `jakub-krehel-ui`, `chrome-modern-web`, `themesberg-glass-ui`, `github-web-design-reviewer`, `greenblacked-ui-ux-review`, `meodai-color-expert`, `wcag-2-2` | Plugin `admin/` and `public/` interfaces plus visual design and accessibility in `themes/sts-kollegal/`. `impeccable` now has the local XAMPP guardrail. |
 | Tibetan & content | `monlam-ai-tibetan`, `jomolhari-himalaya-fonts`, `melong-ai-tibetan`, `evidence-led-content`, `blacktwist-social-media` | Bilingual plugin report cards, Tibetan font rendering, theme typography, and evidence-led school content. Provider-specific APIs are not assumed. |
 | Code simplification | `copilot-complexity-reduction`, `addy-osmani-code-simplification` | Focused, behavior-preserving maintenance within the plugin's code boundary. |

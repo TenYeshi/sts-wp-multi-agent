@@ -24,6 +24,20 @@ This workspace is `C:\xampp\htdocs\school\wp-content`, for the local site at
   files are intentionally ignored by the orchestrator Git repository. Never
   add them to its tracking without explicit direction.
 
+## Local skill sets
+
+- The local `graphify` skill is in `.agents/skills/graphify/`; use it to map
+  schemas, architecture, workflows, and concepts from local project files.
+- Plugin skill entries live in
+  `plugins/sts-school-manager-3.5.1/.agents/skills/`. UI/UX skills support
+  plugin admin/public screens and `themes/sts-kollegal/`; Tibetan/font/content
+  skills support bilingual report cards and theme typography/content; code
+  simplification skills apply to focused plugin maintenance.
+- Read the relevant `SKILL.md` before applying a skill. Every skill remains
+  subject to this file's local XAMPP boundary; the added/updated entries also
+  state the `http://localhost/school`-only rule. Never access
+  `https://stskollegal.org`.
+
 ## Required project documentation
 
 Before proposing or editing code, read `REFERENCE.md` and the documentation for

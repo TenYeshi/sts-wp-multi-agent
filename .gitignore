@@ -7,6 +7,10 @@
 !/Todo.md
 !/REFERENCE.md
 !/sts-school.code-workspace
+!/.agents/
+!/.agents/skills/
+!/.agents/skills/graphify/
+!/.agents/skills/graphify/SKILL.md
 
 # Plugin and theme trees are kept outside the orchestrator repository.
 /plugins/*

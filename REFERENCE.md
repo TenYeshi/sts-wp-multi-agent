@@ -94,6 +94,19 @@ The developer guide documents these five shortcodes:
 | `[sts_display_results]` | Public student results lookup |
 | `[sts_shortcuts]` | Teacher navigation shortcuts |
 
+The plugin's responsibilities separate into WordPress-facing shortcode and
+AJAX/admin-post handlers, reusable database helpers in `includes/models.php`,
+and presentation in `admin/views/` and `public/`. Admin views call model
+helpers rather than querying `$wpdb` directly. Result publication state is
+controlled through the results admin view and publication helpers; public
+lookup is rendered by `[sts_display_results]` only for published results.
+The documented parent-alert dispatch path is the privileged
+`sts_manual_send_notifications` AJAX action into the notification module.
+The root task tracker records WhatsApp/SMS provider work and its consent,
+template, destination, and secret-handling follow-ups; it says the follow-up
+fixes passed reviewer verification, while live provider delivery has not been
+attempted.
+
 No `register_rest_route()` declarations were found in the plugin PHP files;
 the documentation describes WordPress `admin-post.php` and AJAX action
 handlers instead. Documented `admin-post.php` actions are
@@ -189,3 +202,67 @@ Elementor, and plugin integrations.
 `.github/**`, and `sts-school.code-workspace` are intended for tracking.
 `plugins/*`, `themes/*`, uploads, and other generated or local files remain
 ignored by the orchestrator repository.
+
+## Specialist agent responsibilities
+
+Agent profiles are stored in `.github/agents/`:
+
+| Agent | Responsibility |
+| --- | --- |
+| `orchestrator` | Plans cross-project work and routes bounded tasks to specialists. |
+| `plugin-engineer` | Implements plugin changes only in `plugins/sts-school-manager-3.5.1/`. |
+| `theme-engineer` | Implements theme changes only in `themes/sts-kollegal/`. |
+| `db-migration-engineer` | Handles plugin schema, migrations, and prepared `$wpdb` queries. |
+| `wp-reviewer` | Read-only security, escaping, separation-of-concerns, and PHP lint review. |
+| `issue-scanner` | Read-only broad diagnostics with actionable findings. |
+| `qa-verification-agent` | Read-only local XAMPP checks, PHP lint, logs, and endpoints. |
+| `step-fixer` | Reproduces and fixes reported issues one at a time. |
+| `dedup-slimmer` | Reduces duplicate files and repeated logic after checking references. |
+| `structure-keeper` | Reviews file naming, placement, and references before moves. |
+| `docs-sync-agent` | Keeps project docs and trackers aligned without editing application source. |
+| `concept-keeper` | Maintains project concepts, terminology, and reusable skill guidance. |
+
+There is currently no `codebase-architect.agent.md` profile in `.github/agents/`.
+The orchestrator provides the documented architecture-planning role unless a
+separate codebase-architect profile is added.
+
+## Available plugin skills
+
+Reusable skill folders are under
+`plugins/sts-school-manager-3.5.1/.agents/skills/`; there is no root
+`.github/skills/` directory. Read a skill's `SKILL.md` before applying it and
+use only skills relevant to the task.
+
+| Skill | Workflow and key conventions |
+| --- | --- |
+| `agent-memory` | Stores and retrieves durable architecture decisions and project context as a knowledge graph. |
+| `caveman` | Concise communication mode; preserve complete code, exact paths, and verification commands. |
+| `cbse-grading-engine` | Applies CBSE scholastic/co-scholastic scales, grade points, CGPA, weights, and pass criteria. |
+| `context7` | Verifies current third-party API signatures against authoritative documentation before integration. |
+| `dompdf-craft` | Builds report cards and print layouts using Dompdf-supported table/page CSS and font practices. |
+| `github-release-ci` | Documents tag-triggered plugin packaging and release workflow; explicit approval is required before creating or pushing a release tag. |
+| `impeccable` | Guides deliberate, accessible UI design, including contrast, typography, spacing, and interaction states. |
+| `playwright` | Covers browser journeys and regression checks; favors accessible locators, auto-waiting, and mocked external endpoints. |
+| `sql-optimization` | Tunes MySQL queries and indexes; avoid N+1 loops, use prepared batch queries, and inspect query plans. |
+| `superpowers` | Structures complex engineering work around planning, tests, and verification. |
+| `systematic-debugging` | Requires reproduction, evidence, root-cause isolation, a focused fix, and regression verification before patching. |
+| `wp-security-audit` | Checks WordPress access guards, capability and nonce checks, ownership, prepared SQL, sanitization, and escaping. |
+
+### Added local skill sets
+
+| Skill set | Entries | Maps to |
+| --- | --- | --- |
+| Graphify | `.agents/skills/graphify/` | Local schema, architecture, workflow, and concept maps across `wp-content`, the plugin, and the theme. |
+| UI/UX & design | `ui-ux-pro-max`, `impeccable`, `garden-web-design`, `jakub-krehel-ui`, `chrome-modern-web`, `themesberg-glass-ui`, `github-web-design-reviewer`, `greenblacked-ui-ux-review`, `meodai-color-expert`, `wcag-2-2` | Plugin `admin/` and `public/` interfaces plus visual design and accessibility in `themes/sts-kollegal/`. `impeccable` now has the local XAMPP guardrail. |
+| Tibetan & content | `monlam-ai-tibetan`, `jomolhari-himalaya-fonts`, `melong-ai-tibetan`, `evidence-led-content`, `blacktwist-social-media` | Bilingual plugin report cards, Tibetan font rendering, theme typography, and evidence-led school content. Provider-specific APIs are not assumed. |
+| Code simplification | `copilot-complexity-reduction`, `addy-osmani-code-simplification` | Focused, behavior-preserving maintenance within the plugin's code boundary. |
+
+All added or updated `SKILL.md` entries enforce local XAMPP paths and
+`http://localhost/school` only; none authorizes access to the production site.
+The plugin skill location does not change the plugin/theme ownership boundary.
+
+All code and HTTP work remains scoped to local XAMPP paths and
+`http://localhost/school`. The exact phrase `check live stskollegal.org` is the
+only documented exception to the production-site prohibition; absent that
+phrase, no request may be made to `https://stskollegal.org`. This prevents
+accidental production reads or writes during development and verification.

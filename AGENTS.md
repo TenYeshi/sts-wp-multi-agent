@@ -54,8 +54,10 @@ scan across the workspace; `step-fixer` for sequential, one-at-a-time bug
 fixes; `dedup-slimmer` for duplicate-code reduction; `structure-keeper` for
 file and folder naming and placement; and `concept-keeper` for project concept
 and skill tracking; and `skill-triage` to assess skill usefulness and identify
-or make targeted fixes to skill guidance. Require `wp-reviewer` to complete
-the security review and PHP lint checks before declaring implementation tasks
+or make targeted fixes to skill guidance. Use `context-hub` to correlate
+errors, files, skills, and specialist handoffs into concise execution packets
+without editing application source. Require `wp-reviewer` to complete the
+security review and PHP lint checks before declaring implementation tasks
 complete.
 
 ## PHP and WordPress standards

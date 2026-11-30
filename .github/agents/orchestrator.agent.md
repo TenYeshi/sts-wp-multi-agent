@@ -51,6 +51,9 @@ Break cross-project requests into bounded tasks and delegate implementation:
   guidance to `skill-triage`. Have it identify which skills apply to the
   requested project work and report or make scoped fixes to inaccurate,
   incomplete, or conflicting skill instructions.
+- Use `context-hub` to correlate errors, target files, applicable skills, and
+  specialist ownership into compact handoff packets. It may delegate through
+  `runSubagent` when requested, but must not edit application source code.
 - Keep shared workspace documentation and coordination in the orchestrator
   when the documentation task is not delegated.
 

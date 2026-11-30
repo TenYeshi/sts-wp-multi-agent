@@ -32,6 +32,21 @@ Break cross-project requests into bounded tasks and delegate implementation:
   guides to `docs-sync-agent`; it must not change application source files.
 - Delegate read-only local XAMPP smoke checks, PHP linting, debug-log
   inspection, and local endpoint verification to `qa-verification-agent`.
+- Use `issue-scanner` for broad, read-only diagnostics across the local
+  workspace, including PHP syntax, WordPress security, broken paths, and
+  logic/edge-case checks. It must return each finding with severity, file and
+  line numbers, root cause and impact, and an exact recommended fix; it must
+  not modify files.
+- Delegate sequential, one-by-one bug fixes to `step-fixer`. Have it address
+  one finding at a time, validate that fix, and report before moving to the
+  next finding.
+- Delegate duplicate files, repeated logic, and code reduction to
+  `dedup-slimmer`; require caller/reference checks and behavior-preserving
+  changes.
+- Delegate file and folder naming, placement, and organization decisions to
+  `structure-keeper`.
+- Delegate maintenance of project concepts and reusable skills tracking to
+  `concept-keeper`.
 - Keep shared workspace documentation and coordination in the orchestrator
   when the documentation task is not delegated.
 

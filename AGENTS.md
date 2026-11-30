@@ -49,8 +49,12 @@ implementation to `plugin-engineer` and theme implementation to
 `theme-engineer`. Delegate database schema, migration, and `$wpdb` query tasks
 to `db-migration-engineer`; documentation and tracking-file updates to
 `docs-sync-agent`; and read-only local XAMPP smoke checks and PHP linting to
-`qa-verification-agent`. Require `wp-reviewer` to complete the security review
-and PHP lint checks before declaring implementation tasks complete.
+`qa-verification-agent`. Use `issue-scanner` for a broad read-only diagnostic
+scan across the workspace; `step-fixer` for sequential, one-at-a-time bug
+fixes; `dedup-slimmer` for duplicate-code reduction; `structure-keeper` for
+file and folder naming and placement; and `concept-keeper` for project concept
+and skill tracking. Require `wp-reviewer` to complete the security review and
+PHP lint checks before declaring implementation tasks complete.
 
 ## PHP and WordPress standards
 

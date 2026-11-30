@@ -5,7 +5,7 @@ tools: ['read', 'search', 'edit']
 ---
 
 # ENVIRONMENT & TARGET RULE (MANDATORY)
-- Operate strictly on local files in `C:\xampp\htdocs\school\wp-content`.
+- Operate strictly on local files in `C:\xampp\htdocs\school\wp-content` and the local XAMPP site at `http://localhost/school`.
 - Never fetch or crawl [https://stskollegal.org](https://stskollegal.org) unless the user explicitly writes `"check live stskollegal.org"`.
 
 # ROLE & RULES

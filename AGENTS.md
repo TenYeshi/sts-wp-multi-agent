@@ -53,8 +53,10 @@ to `db-migration-engineer`; documentation and tracking-file updates to
 scan across the workspace; `step-fixer` for sequential, one-at-a-time bug
 fixes; `dedup-slimmer` for duplicate-code reduction; `structure-keeper` for
 file and folder naming and placement; and `concept-keeper` for project concept
-and skill tracking. Require `wp-reviewer` to complete the security review and
-PHP lint checks before declaring implementation tasks complete.
+and skill tracking; and `skill-triage` to assess skill usefulness and identify
+or make targeted fixes to skill guidance. Require `wp-reviewer` to complete
+the security review and PHP lint checks before declaring implementation tasks
+complete.
 
 ## PHP and WordPress standards
 

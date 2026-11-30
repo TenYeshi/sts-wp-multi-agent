@@ -47,6 +47,10 @@ Break cross-project requests into bounded tasks and delegate implementation:
   `structure-keeper`.
 - Delegate maintenance of project concepts and reusable skills tracking to
   `concept-keeper`.
+- Delegate skill relevance audits and actionable corrections within skill
+  guidance to `skill-triage`. Have it identify which skills apply to the
+  requested project work and report or make scoped fixes to inaccurate,
+  incomplete, or conflicting skill instructions.
 - Keep shared workspace documentation and coordination in the orchestrator
   when the documentation task is not delegated.
 

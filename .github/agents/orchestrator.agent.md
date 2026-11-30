@@ -25,7 +25,15 @@ Break cross-project requests into bounded tasks and delegate implementation:
   `plugins/sts-school-manager-3.5.1/`. For plugin tasks, ensure it consults
   applicable skills in `plugins/sts-school-manager-3.5.1/.agents/skills/`.
 - Delegate theme work to `theme-engineer`, scoped to `themes/sts-kollegal/`.
-- Keep shared workspace documentation and coordination in the orchestrator.
+- Delegate database schema, SQL migration, dbDelta, and `$wpdb` query tasks to
+  `db-migration-engineer`, scoped to the plugin's `sql/` and
+  `includes/database.php`.
+- Delegate updates to Todo.md, REFERENCE.md, AGENTS.md, README.md, and project
+  guides to `docs-sync-agent`; it must not change application source files.
+- Delegate read-only local XAMPP smoke checks, PHP linting, debug-log
+  inspection, and local endpoint verification to `qa-verification-agent`.
+- Keep shared workspace documentation and coordination in the orchestrator
+  when the documentation task is not delegated.
 
 Before marking any task complete, require `wp-reviewer` to verify the changes.
 The review must include a security and separation-of-concerns audit and run

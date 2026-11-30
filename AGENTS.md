@@ -46,8 +46,11 @@ and evidence-labeling rules for any theme-related work.
 
 Use the `orchestrator` agent to plan cross-project work. It delegates plugin
 implementation to `plugin-engineer` and theme implementation to
-`theme-engineer`; require `wp-reviewer` to complete the security review and PHP
-lint checks before declaring implementation tasks complete.
+`theme-engineer`. Delegate database schema, migration, and `$wpdb` query tasks
+to `db-migration-engineer`; documentation and tracking-file updates to
+`docs-sync-agent`; and read-only local XAMPP smoke checks and PHP linting to
+`qa-verification-agent`. Require `wp-reviewer` to complete the security review
+and PHP lint checks before declaring implementation tasks complete.
 
 ## PHP and WordPress standards
 

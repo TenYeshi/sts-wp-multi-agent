@@ -12,15 +12,21 @@ This workspace supports development for **STS Kollegal School**, served at
 
 ## Plugin and theme workspace roots
 
-- Plugin: `plugins/sts-school-manager-3.5.1/` — **STS School Manager**, version
-  3.5.1.
-- Theme: `themes/sts-kollegal/` — **STS Kollegal**, version 1.0.0.
+- Expected/configured plugin workspace: `plugins/sts-school-manager-3.5.1/` —
+  documented as **STS School Manager**, version 3.5.1. The workspace path is
+  listed in `sts-school.code-workspace`, but the plugin directory is currently
+  absent locally; its contents and version cannot be verified here.
+- Theme: `themes/sts-kollegal/` — **STS Kollegal**, documented as version
+  1.0.0 in the theme header (`style.css`).
 
-The [sts-school.code-workspace](./sts-school.code-workspace) opens these
-alongside the orchestrator root (`.`). The plugin and theme agents work only
-in their respective folders. Their files remain ignored by the orchestrator
-repository so the plugin and theme can be versioned independently. No nested
-`.git` repositories are currently present in those folders.
+The [sts-school.code-workspace](./sts-school.code-workspace) lists these
+intended folders alongside the orchestrator root (`.`). The theme folder
+exists; the plugin folder does not currently exist locally. The actual Git
+repository is this `wp-content` root; the theme is ignored and neither it nor
+the absent plugin has a nested `.git` repository. The local history does not
+contain commit `b7ec1ad`. Agent instructions are indexed in `.github/agents/`;
+the only root skill folders currently present are `.agents/skills/graphify/`
+and `.agents/skills/ponytail/`.
 
 Agent instructions are in `.github/agents/`. The orchestrator repository
 allowlist includes this workspace file, documentation, and `.github/**`;

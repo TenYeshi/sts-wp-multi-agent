@@ -29,15 +29,24 @@ Run a PHP syntax check:
 
 | Type | Existing folder | WordPress name | Version |
 | --- | --- | --- | --- |
-| Plugin | `plugins/sts-school-manager-3.5.1/` | STS School Manager | 3.5.1 |
-| Theme | `themes/sts-kollegal/` | STS Kollegal | 1.0.0 |
+| Expected/configured plugin workspace (absent locally) | `plugins/sts-school-manager-3.5.1/` | STS School Manager (documented identity; unverified locally) | 3.5.1 (documented; unverified locally) |
+| Theme | `themes/sts-kollegal/` | STS Kollegal | 1.0.0 (documented) |
 
-These are the existing local folders opened by `sts-school.code-workspace`.
+Only the theme folder currently exists locally. `sts-school.code-workspace`
+lists both intended paths; it does not establish that the plugin files are
+available. The theme metadata declares version 1.0.0. The theme standalone
+agent brief is absent. The requested `assets/css/icons.css`,
+`assets/fonts/fonts.css`, and `assets/icons/*.svg` theme assets are absent;
+the theme enqueue module does not enqueue those paths. The actual Git
+repository is the `wp-content` root; the theme is ignored and no nested
+repositories exist for the theme or plugin. Commit `b7ec1ad` is unavailable in
+the local history.
 
 ## Managed development paths
 
 - Orchestrator: `.` (root folder)
-- Plugin: `plugins/sts-school-manager-3.5.1/` (owned by `plugin-engineer`)
+- Plugin: `plugins/sts-school-manager-3.5.1/` (intended ownership:
+  `plugin-engineer`; directory absent locally)
 - Theme: `themes/sts-kollegal/` (owned by `theme-engineer`)
 - Review: `wp-reviewer` audits security, escaping, and separation of concerns
   in the plugin and theme changes, then lints every modified PHP file.
@@ -54,7 +63,17 @@ These are the existing local folders opened by `sts-school.code-workspace`.
 
 ## STS School Manager plugin
 
+**Evidence limitation:** The configured plugin directory
+`plugins/sts-school-manager-3.5.1/` is absent locally. The descriptions and
+links in this section are retained historical/reference documentation, not
+claims verified against current plugin files; linked plugin artifacts are not
+available for local review. The plugin source, interfaces, settings, and
+roadmap status therefore cannot be verified from this checkout.
+
 ### Source documentation
+
+The following links document expected plugin artifacts; because the plugin
+folder is absent, none is available for current local verification:
 
 - [Plugin README](./plugins/sts-school-manager-3.5.1/README.md)
 - [Plugin task tracker](./plugins/sts-school-manager-3.5.1/Todo.md)
@@ -67,6 +86,10 @@ These are the existing local folders opened by `sts-school.code-workspace`.
 - [npm scripts](./plugins/sts-school-manager-3.5.1/package.json)
 
 ### Architecture and interfaces
+
+The following architecture, shortcode, handler, build, and database
+descriptions are retained from prior documentation and are not independently
+validated against local plugin source.
 
 The plugin is a modular WordPress application for enrollment, staff/class/
 subject assignments, exams and CBSE grading, marks entry, result publishing,
@@ -107,8 +130,9 @@ template, destination, and secret-handling follow-ups; it says the follow-up
 fixes passed reviewer verification, while live provider delivery has not been
 attempted.
 
-No `register_rest_route()` declarations were found in the plugin PHP files;
-the documentation describes WordPress `admin-post.php` and AJAX action
+Historical documentation states that no `register_rest_route()` declarations
+were found in plugin PHP files; this was not rechecked against local source.
+That documentation describes WordPress `admin-post.php` and AJAX action
 handlers instead. Documented `admin-post.php` actions are
 `sts_export_students_csv`, `sts_download_demo_student_csv`,
 `sts_download_demo_teacher_csv`, `sts_download_single_pdf`,
@@ -143,16 +167,20 @@ tables. Review both SQL files before running them against a database.
 
 ### Open plugin tasks
 
-The unchecked v3.6.0 roadmap items are synced to the root [Todo.md](./Todo.md).
-Check the plugin's [task tracker](./plugins/sts-school-manager-3.5.1/Todo.md)
-for the source of truth and detailed acceptance notes.
+The root [Todo.md](./Todo.md) retains the documented v3.6.0 roadmap as
+historical tracking. The plugin directory and its task tracker are absent
+locally, so synchronization, current status, and acceptance notes cannot be
+verified; do not treat the missing plugin tracker as a locally available
+source of truth.
 
 ## STS Kollegal standalone theme
 
 ### Source documentation
 
 - [Theme README](./themes/sts-kollegal/README.md)
-- [Standalone theme agent brief](./themes/sts-kollegal/STS-Kollegal-Standalone-Theme-Agent-Brief.md)
+- Standalone theme agent brief:
+  `themes/sts-kollegal/STS-Kollegal-Standalone-Theme-Agent-Brief.md`
+  (absent locally; its contents cannot be checked).
 - [Theme header and metadata](./themes/sts-kollegal/style.css)
 - [Block editor settings and palette](./themes/sts-kollegal/theme.json)
 
@@ -175,20 +203,22 @@ The current theme root provides `index.php`, `page.php`, `single.php`,
 `content`, `content-page`, `content-single`, and `content-none` template parts.
 It does not currently provide `front-page.php` or `home.php`; rely on the
 standard WordPress template hierarchy and preserve Elementor's `the_content()`
-rendering. Note: the README's example tree still shows an `sts-kollegal/`
-wrapper, while the repository is now flattened with installable theme files
-at its root.
+rendering. The theme README's example tree shows an `sts-kollegal/` wrapper;
+the installable theme files are at the root of the local theme folder.
 
 ### Elementor integration and theme rules
 
 `sts_is_elementor_page( $post_id = null )` uses `get_the_ID()` when no ID is
 passed and returns the boolean value of the `_elementor_edit_mode` post meta.
 The page template passes the current post ID. Preserve Elementor content and
-layouts, and keep the documented `[sts_teacher_portal]` and `[sts_login_gate]`
-integrations working.
+layouts. The `[sts_teacher_portal]` and `[sts_login_gate]` integrations are
+historically documented plugin interfaces and are unverified against this
+checkout because the plugin is absent.
 
-The standalone-theme brief requires evidence-first, read-only discovery;
-local/staging development; explicit user approval before production changes;
+The following safeguards are retained historical documentation, not a
+verified quotation of the absent standalone-theme brief: evidence-first,
+read-only discovery; local/staging development; explicit user approval before
+production changes;
 verified backup and rollback before any approved production deployment; and
 preservation of content, IDs, URLs, media, forms, and existing themes. Do not
 delete or regenerate images, move plugin business logic into the theme, or
@@ -205,7 +235,7 @@ ignored by the orchestrator repository.
 
 ## Specialist agent responsibilities
 
-Agent profiles are stored in `.github/agents/`:
+The 14 current agent profiles are stored in `.github/agents/`:
 
 | Agent | Responsibility |
 | --- | --- |
@@ -221,46 +251,30 @@ Agent profiles are stored in `.github/agents/`:
 | `structure-keeper` | Reviews file naming, placement, and references before moves. |
 | `docs-sync-agent` | Keeps project docs and trackers aligned without editing application source. |
 | `concept-keeper` | Maintains project concepts, terminology, and reusable skill guidance. |
+| `context-hub` | Correlates errors, files, skills, and specialist handoffs. |
+| `skill-triage` | Assesses skill usefulness and identifies or makes targeted guidance fixes. |
 
 There is currently no `codebase-architect.agent.md` profile in `.github/agents/`.
 The orchestrator provides the documented architecture-planning role unless a
 separate codebase-architect profile is added.
 
-## Available plugin skills
+## Root skill inventory
 
-Reusable skill folders are under
-`plugins/sts-school-manager-3.5.1/.agents/skills/`; there is no root
-`.github/skills/` directory. Read a skill's `SKILL.md` before applying it and
-use only skills relevant to the task.
+The only skill folders currently present at the workspace root are
+`.agents/skills/graphify/` and `.agents/skills/ponytail/`. Read the relevant
+`SKILL.md` before applying a skill. The plugin directory (and its documented
+`.agents/skills/` catalog) is absent locally, so plugin skill availability and
+previously documented plugin skill lists are unverified and must not be
+treated as installed resources. No root `.github/skills/` directory is
+present.
 
-| Skill | Workflow and key conventions |
+| Skill | Current location |
 | --- | --- |
-| `agent-memory` | Stores and retrieves durable architecture decisions and project context as a knowledge graph. |
-| `caveman` | Concise communication mode; preserve complete code, exact paths, and verification commands. |
-| `cbse-grading-engine` | Applies CBSE scholastic/co-scholastic scales, grade points, CGPA, weights, and pass criteria. |
-| `context7` | Verifies current third-party API signatures against authoritative documentation before integration. |
-| `dompdf-craft` | Builds report cards and print layouts using Dompdf-supported table/page CSS and font practices. |
-| `github-release-ci` | Documents tag-triggered plugin packaging and release workflow; explicit approval is required before creating or pushing a release tag. |
-| `impeccable` | Guides deliberate, accessible UI design, including contrast, typography, spacing, and interaction states. |
-| `playwright` | Covers browser journeys and regression checks; favors accessible locators, auto-waiting, and mocked external endpoints. |
-| `sql-optimization` | Tunes MySQL queries and indexes; avoid N+1 loops, use prepared batch queries, and inspect query plans. |
-| `superpowers` | Structures complex engineering work around planning, tests, and verification. |
-| `systematic-debugging` | Requires reproduction, evidence, root-cause isolation, a focused fix, and regression verification before patching. |
-| `wp-security-audit` | Checks WordPress access guards, capability and nonce checks, ownership, prepared SQL, sanitization, and escaping. |
+| Graphify | `.agents/skills/graphify/` |
+| Ponytail | `.agents/skills/ponytail/` |
 
-### Added local skill sets
-
-| Skill set | Entries | Maps to |
-| --- | --- | --- |
-| Graphify | `.agents/skills/graphify/` | Local schema, architecture, workflow, and concept maps across `wp-content`, the plugin, and the theme. |
-| Ponytail | `ponytail` | `.agents/skills/ponytail/` | Minimal complete changes and concise, evidence-based reviews; subject to local XAMPP and WordPress safeguards. |
-| UI/UX & design | `ui-ux-pro-max`, `impeccable`, `garden-web-design`, `jakub-krehel-ui`, `chrome-modern-web`, `themesberg-glass-ui`, `github-web-design-reviewer`, `greenblacked-ui-ux-review`, `meodai-color-expert`, `wcag-2-2` | Plugin `admin/` and `public/` interfaces plus visual design and accessibility in `themes/sts-kollegal/`. `impeccable` now has the local XAMPP guardrail. |
-| Tibetan & content | `monlam-ai-tibetan`, `jomolhari-himalaya-fonts`, `melong-ai-tibetan`, `evidence-led-content`, `blacktwist-social-media` | Bilingual plugin report cards, Tibetan font rendering, theme typography, and evidence-led school content. Provider-specific APIs are not assumed. |
-| Code simplification | `copilot-complexity-reduction`, `addy-osmani-code-simplification` | Focused, behavior-preserving maintenance within the plugin's code boundary. |
-
-All added or updated `SKILL.md` entries enforce local XAMPP paths and
-`http://localhost/school` only; none authorizes access to the production site.
-The plugin skill location does not change the plugin/theme ownership boundary.
+Both available root skills remain subject to the local XAMPP boundary and the
+production-site restriction above.
 
 All code and HTTP work remains scoped to local XAMPP paths and
 `http://localhost/school`. The exact phrase `check live stskollegal.org` is the

@@ -15,49 +15,51 @@ This workspace is `C:\xampp\htdocs\school\wp-content`, for the local site at
 
 ## Managed code boundaries
 
-- The plugin agent works only in `plugins/sts-school-manager-3.5.1/`.
+- The plugin agent is intended to work only in
+  `plugins/sts-school-manager-3.5.1/`; that directory is absent locally.
 - The theme agent works only in `themes/sts-kollegal/`.
 - The reviewer checks changes in those two paths and lints modified PHP files.
-- Keep plugin and theme changes and Git operations within their respective
-  directories. Do not stage their files in the orchestrator repository.
+- The actual Git repository is the `wp-content` root. The theme is ignored,
+  the plugin directory is absent, and neither has a nested `.git` repository.
+  Do not initialize nested repositories or stage ignored theme/plugin files
+  in the root repository.
+- Commit `b7ec1ad` is unavailable in the local history; do not rely on it as
+  evidence for current code or documentation.
 - Other installed plugins, themes, `uploads/`, and generated/local WordPress
   files are intentionally ignored by the orchestrator Git repository. Never
   add them to its tracking without explicit direction.
 
 ## Local skill sets
 
-- The local `graphify` skill is in `.agents/skills/graphify/`; use it to map
-  schemas, architecture, workflows, and concepts from local project files.
-- Plugin skill entries live in
-  `plugins/sts-school-manager-3.5.1/.agents/skills/`. UI/UX skills support
-  plugin admin/public screens and `themes/sts-kollegal/`; Tibetan/font/content
-  skills support bilingual report cards and theme typography/content; code
-  simplification skills apply to focused plugin maintenance.
+- The root skill inventory currently contains only
+  `.agents/skills/graphify/` and `.agents/skills/ponytail/`. The plugin
+  directory and its documented skills are absent locally; do not assume
+  historical skill catalogs are available.
 - For focused simplification or minimal complete changes, read
   `.agents/skills/ponytail/SKILL.md`; it supplements and never overrides the
   local-only, security, accessibility, or verification requirements above.
-- Read the relevant `SKILL.md` before applying a skill. Every skill remains
-  subject to this file's local XAMPP boundary; the added/updated entries also
-  state the `http://localhost/school`-only rule. Never access
+- Read the relevant `SKILL.md` before applying a skill. Skills supplement
+  but never override this file's local XAMPP boundary. Never access
   `https://stskollegal.org`.
 
 ## Required project documentation
 
-Before proposing or editing code, read `REFERENCE.md` and the documentation for
-the project in scope:
+Before proposing or editing code, read `REFERENCE.md` and documentation
+actually present for the project in scope:
 
-- **Plugin work:** read
-  `plugins/sts-school-manager-3.5.1/README.md`,
-  `plugins/sts-school-manager-3.5.1/Todo.md`, and all project documentation in
-  its `docs/` and `sql/` directories.
+- **Plugin work:** the configured plugin directory and its README, tracker,
+  docs, and SQL files are absent locally. Stop plugin implementation or
+  verification until the required files are available; root historical
+  descriptions are not source-of-truth evidence.
 - **Theme work:** read `themes/sts-kollegal/README.md`,
-  `themes/sts-kollegal/STS-Kollegal-Standalone-Theme-Agent-Brief.md`,
-  `themes/sts-kollegal/style.css`, and `themes/sts-kollegal/theme.json`.
-- **Cross-project review:** read both projects' documentation listed above,
-  plus `REFERENCE.md`, before proposing findings.
+  `themes/sts-kollegal/style.css`, and `themes/sts-kollegal/theme.json`. The
+  standalone theme agent brief is absent; do not claim to have consulted it or
+  infer its contents.
+- **Cross-project review:** use available local evidence and explicitly mark
+  unavailable project files and historical claims as unverified.
 
-Follow the standalone-theme brief's production approval, backup, preservation,
-and evidence-labeling rules for any theme-related work.
+For theme work, follow the local-only rule and preserve existing content and
+behavior; do not infer missing standalone-brief requirements.
 
 ## Coordinated agent workflow
 
@@ -93,3 +95,9 @@ complete.
 
 See `README.md`, `Todo.md`, and `REFERENCE.md` for workspace details and
 project documentation links.
+
+The current `.github/agents/` registry contains these 14 profiles:
+`concept-keeper`, `context-hub`, `db-migration-engineer`, `dedup-slimmer`,
+`docs-sync-agent`, `issue-scanner`, `orchestrator`, `plugin-engineer`,
+`qa-verification-agent`, `skill-triage`, `step-fixer`, `structure-keeper`,
+`theme-engineer`, and `wp-reviewer`. There is no `codebase-architect` profile.

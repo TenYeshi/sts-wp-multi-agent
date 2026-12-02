@@ -16,7 +16,9 @@ This workspace is `C:\xampp\htdocs\school\wp-content`, for the local site at
 ## Managed code boundaries
 
 - The plugin agent is intended to work only in
-  `plugins/sts-school-manager-3.5.1/`; that directory is absent locally.
+  `plugins/sts-school-manager-3.5.1/`; that configured directory is absent.
+  An installed plugin copy exists at `plugins/sts-school-manager/` and reports
+  version 3.5.1; do not silently treat it as the configured source path.
 - The theme agent works only in `themes/sts-kollegal/`.
 - The reviewer checks changes in those two paths and lints modified PHP files.
 - The actual Git repository is the `wp-content` root. The theme is ignored,
@@ -33,8 +35,8 @@ This workspace is `C:\xampp\htdocs\school\wp-content`, for the local site at
 
 - The root skill inventory currently contains only
   `.agents/skills/graphify/` and `.agents/skills/ponytail/`. The plugin
-  directory and its documented skills are absent locally; do not assume
-  historical skill catalogs are available.
+  copy at `plugins/sts-school-manager/` has no `.agents/skills/` catalog;
+  do not assume historical skill catalogs are available.
 - For focused simplification or minimal complete changes, read
   `.agents/skills/ponytail/SKILL.md`; it supplements and never overrides the
   local-only, security, accessibility, or verification requirements above.
@@ -47,10 +49,12 @@ This workspace is `C:\xampp\htdocs\school\wp-content`, for the local site at
 Before proposing or editing code, read `REFERENCE.md` and documentation
 actually present for the project in scope:
 
-- **Plugin work:** the configured plugin directory and its README, tracker,
-  docs, and SQL files are absent locally. Stop plugin implementation or
-  verification until the required files are available; root historical
-  descriptions are not source-of-truth evidence.
+- **Plugin work:** the configured `plugins/sts-school-manager-3.5.1/`
+  directory is absent. The installed copy at `plugins/sts-school-manager/`
+  has a README, tracker, and PHP source, but its `docs/` and `sql/` folders
+  are absent. Use the actual task scope and available files; do not block
+  unrelated theme work on the missing configured path or treat root historical
+  descriptions as source-of-truth evidence.
 - **Theme work:** read `themes/sts-kollegal/README.md`,
   `themes/sts-kollegal/style.css`, and `themes/sts-kollegal/theme.json`. The
   standalone theme agent brief is absent; do not claim to have consulted it or

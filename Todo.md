@@ -2,7 +2,8 @@
 
 - [ ] Define the first feature for the expected plugin workspace
   `plugins/sts-school-manager-3.5.1/` (currently absent locally).
-- [ ] Define the first feature for `themes/sts-kollegal/`.
+- [x] Define the first theme feature: responsive logo sizing and missing-asset
+  fallbacks in `themes/sts-kollegal/` (2026-12-02).
 - [ ] Before merging PHP changes, run the PHP syntax check using
   `C:\xampp\php\php.exe -l` on the changed files.
 - [ ] For review, audit security, context-appropriate escaping, and separation
@@ -10,14 +11,14 @@
 
 ## STS School Manager open roadmap
 
-**Historical and unverified:** this roadmap was documented as synced from
-[`plugins/sts-school-manager-3.5.1/Todo.md`](./plugins/sts-school-manager-3.5.1/Todo.md)
-(`v3.6.0`); the plugin directory and tracker are absent locally, so the
-source, synchronization, implementation, and current status cannot be
-verified here. The listed items, branch name, progress notes, and statements
-about reviewer or provider testing are historical claims only, not current
-checkout findings. Completed/released checklist items were intentionally
-omitted in that historical documentation.
+**Historical and unverified:** this roadmap was documented as synced from the
+configured `plugins/sts-school-manager-3.5.1/Todo.md` (`v3.6.0`), but that
+directory is absent locally. The installed plugin copy and its tracker are at
+`plugins/sts-school-manager/`; parity and current implementation status were
+not audited in this theme task. Branch names, progress notes, and statements
+about reviewer or provider testing remain historical claims only. Completed/
+released checklist items were intentionally omitted in that historical
+documentation.
 
 - [ ] **WhatsApp and SMS result dispatching**
   - [ ] Integrate Twilio or Meta WhatsApp Cloud API for alerts to

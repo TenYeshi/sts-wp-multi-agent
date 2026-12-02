@@ -29,13 +29,17 @@ Run a PHP syntax check:
 
 | Type | Existing folder | WordPress name | Version |
 | --- | --- | --- | --- |
-| Expected/configured plugin workspace (absent locally) | `plugins/sts-school-manager-3.5.1/` | STS School Manager (documented identity; unverified locally) | 3.5.1 (documented; unverified locally) |
+| Expected/configured plugin workspace (absent locally) | `plugins/sts-school-manager-3.5.1/` | STS School Manager (configured identity) | 3.5.1 (documented) |
+| Installed plugin copy | `plugins/sts-school-manager/` | STS School Manager | 3.5.1 (README and bootstrap) |
 | Theme | `themes/sts-kollegal/` | STS Kollegal | 1.0.0 (documented) |
 
-Only the theme folder currently exists locally. `sts-school.code-workspace`
-lists both intended paths; it does not establish that the plugin files are
-available. The theme metadata declares version 1.0.0. The theme standalone
-agent brief is absent. The requested `assets/css/icons.css`,
+The theme and installed plugin copy exist locally. The configured
+`plugins/sts-school-manager-3.5.1/` path is absent, while
+`plugins/sts-school-manager/` contains a README, tracker, and PHP source; its
+`docs/`, `sql/`, and `.agents/skills/` folders are absent. The workspace file
+lists the intended path and does not establish that it exists. The theme
+metadata declares version 1.0.0. The theme standalone agent brief is absent.
+The requested `assets/css/icons.css`,
 `assets/fonts/fonts.css`, and `assets/icons/*.svg` theme assets are absent;
 the theme enqueue module does not enqueue those paths. The actual Git
 repository is the `wp-content` root; the theme is ignored and no nested
@@ -64,26 +68,29 @@ the local history.
 ## STS School Manager plugin
 
 **Evidence limitation:** The configured plugin directory
-`plugins/sts-school-manager-3.5.1/` is absent locally. The descriptions and
-links in this section are retained historical/reference documentation, not
-claims verified against current plugin files; linked plugin artifacts are not
-available for local review. The plugin source, interfaces, settings, and
-roadmap status therefore cannot be verified from this checkout.
+`plugins/sts-school-manager-3.5.1/` is absent, but the installed copy at
+`plugins/sts-school-manager/` exists and identifies itself as version 3.5.1.
+Its README, task tracker, and PHP source are locally available; `docs/`,
+`sql/`, and the documented plugin skill catalog are not. This theme task did
+not perform a plugin audit, so detailed architecture, security, database, and
+roadmap claims below remain unverified against the available source.
 
 ### Source documentation
 
-The following links document expected plugin artifacts; because the plugin
-folder is absent, none is available for current local verification:
+The installed copy provides these local entry documents:
 
-- [Plugin README](./plugins/sts-school-manager-3.5.1/README.md)
-- [Plugin task tracker](./plugins/sts-school-manager-3.5.1/Todo.md)
-- [Developer guide](./plugins/sts-school-manager-3.5.1/docs/DEVELOPER-GUIDE.md)
-- [User guide](./plugins/sts-school-manager-3.5.1/docs/USER-GUIDE.md)
-- [Live-site audit report](./plugins/sts-school-manager-3.5.1/docs/LIVE_SITE_AUDIT_REPORT.md)
-- [v3.1 database migration](./plugins/sts-school-manager-3.5.1/sql/db-migration-v3.1.sql)
-- [Production database indexes](./plugins/sts-school-manager-3.5.1/sql/db-indexes-production.sql)
-- [Composer manifest](./plugins/sts-school-manager-3.5.1/composer.json)
-- [npm scripts](./plugins/sts-school-manager-3.5.1/package.json)
+- [Installed plugin README](./plugins/sts-school-manager/README.md)
+- [Installed plugin task tracker](./plugins/sts-school-manager/Todo.md)
+
+The configured `plugins/sts-school-manager-3.5.1/` path is absent. The
+installed copy does not contain its documented `docs/` or `sql/` artifacts:
+- `docs/DEVELOPER-GUIDE.md`
+- `docs/USER-GUIDE.md`
+- `docs/LIVE_SITE_AUDIT_REPORT.md`
+- `sql/db-migration-v3.1.sql`
+- `sql/db-indexes-production.sql`
+- `composer.json`
+- `package.json`
 
 ### Architecture and interfaces
 
@@ -168,10 +175,10 @@ tables. Review both SQL files before running them against a database.
 ### Open plugin tasks
 
 The root [Todo.md](./Todo.md) retains the documented v3.6.0 roadmap as
-historical tracking. The plugin directory and its task tracker are absent
-locally, so synchronization, current status, and acceptance notes cannot be
-verified; do not treat the missing plugin tracker as a locally available
-source of truth.
+historical tracking. A local tracker exists at
+`plugins/sts-school-manager/Todo.md`; the configured suffixed plugin path is
+absent. The root and installed trackers have not been compared for
+synchronization in this theme task.
 
 ## STS Kollegal standalone theme
 

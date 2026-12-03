@@ -100,8 +100,8 @@ complete.
 See `README.md`, `Todo.md`, and `REFERENCE.md` for workspace details and
 project documentation links.
 
-The current `.github/agents/` registry contains these 14 profiles:
+The current `.github/agents/` registry contains these 15 profiles:
 `concept-keeper`, `context-hub`, `db-migration-engineer`, `dedup-slimmer`,
-`docs-sync-agent`, `issue-scanner`, `orchestrator`, `plugin-engineer`,
+`docs-git-sync`, `docs-sync-agent`, `issue-scanner`, `orchestrator`, `plugin-engineer`,
 `qa-verification-agent`, `skill-triage`, `step-fixer`, `structure-keeper`,
 `theme-engineer`, and `wp-reviewer`. There is no `codebase-architect` profile.

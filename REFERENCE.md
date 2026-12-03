@@ -31,14 +31,15 @@ Run a PHP syntax check:
 | --- | --- | --- | --- |
 | Expected/configured plugin workspace (absent locally) | `plugins/sts-school-manager-3.5.1/` | STS School Manager (configured identity) | 3.5.1 (documented) |
 | Installed plugin copy | `plugins/sts-school-manager/` | STS School Manager | 3.5.1 (README and bootstrap) |
-| Theme | `themes/sts-kollegal/` | STS Kollegal | 1.0.0 (documented) |
+| Theme | `themes/sts-kollegal/` | STS Kollegal | 1.2.2 (theme header/module) |
 
 The theme and installed plugin copy exist locally. The configured
 `plugins/sts-school-manager-3.5.1/` path is absent, while
 `plugins/sts-school-manager/` contains a README, tracker, and PHP source; its
 `docs/`, `sql/`, and `.agents/skills/` folders are absent. The workspace file
 lists the intended path and does not establish that it exists. The theme
-metadata declares version 1.0.0. The theme standalone agent brief is absent.
+metadata and module constant declare version 1.2.2. The theme standalone
+agent brief is absent.
 The requested `assets/css/icons.css`,
 `assets/fonts/fonts.css`, and `assets/icons/*.svg` theme assets are absent;
 the theme enqueue module does not enqueue those paths. The actual Git
@@ -197,11 +198,22 @@ loads setup, enqueue, widget, template-function, and customizer modules from
 
 ### Design tokens and template hierarchy
 
-The palette includes maroon `#800000` / deep maroon `#5A0000`, navy `#002B49` /
-deep navy `#0E266D`, gold `#D4AF37` / light gold `#FFD84D`, slate `#171A1D`,
-soft background `#F8FAFC`, and white `#FFFFFF`. Typography uses system UI,
-Manrope headings, Inter/system sans, and Tibetan fallbacks
-`'Noto Sans Tibetan', 'Jomolhari', 'Microsoft Himalaya', sans-serif`.
+The active palette uses indigo `#1d4ed8`, deep slate `#1e293b` / `#0f172a`,
+saffron/marigold `#d97706` / `#f59e0b`, soft saffron `#fef3c7`, heritage red
+`#991b1b`, soft background `#f8fafc`, and white `#FFFFFF`. Legacy `maroon`
+and `gold` names remain compatibility aliases in the current theme. Shared
+glass tokens include `--sts-glass-bg: rgba(255,255,255,.74)`,
+`--sts-glass-bg-elevated: rgba(255,255,255,.88)`,
+`--sts-glass-border: rgba(255,255,255,.58)`,
+`--sts-glass-shadow: 0 12px 32px -6px rgba(15,23,42,.08)`, and
+`--sts-glass-blur: blur(14px) saturate(160%)`. Solid surfaces and
+`@supports not` rules provide no-backdrop fallbacks. Typography uses local
+Inter for body/UI, Poppins for headings, and local Jomolhari for Tibetan;
+the Tibetan stack is
+`'Jomolhari', 'Noto Sans Tibetan', 'Tibetan System Fallback', 'Microsoft Himalaya', 'Open Sans', sans-serif`.
+Noto Sans Tibetan is **not bundled** because no supported/licensed webfont
+endpoint was confirmed; Jomolhari is the local Tibetan face and Noto remains a
+system fallback.
 `theme.json` sets a 1200px content width and 1440px wide width. CSS also defines
 6/10/16px radius tokens, a pill radius, and small/medium/large shadows.
 
